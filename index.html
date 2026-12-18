@@ -20,7 +20,10 @@ header p{margin:4px 0 0;color:var(--sub);font-size:15px}
 .aud{background:var(--yel);color:var(--ink);margin-bottom:28px}
 h2{font-size:16px;color:var(--sub);margin:0 0 10px;font-weight:700}
 ul{list-style:none;margin:0;padding:0}
-li{border-top:1px solid var(--line);padding:16px 0}
+li{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:14px;align-items:flex-start}
+li>a.cv{flex:none;width:104px}
+li>a.cv img{width:104px;height:auto;display:block;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+li>div{flex:1}
 .hook{margin:0 0 2px;font-weight:700;font-size:17px}
 .t{margin:0 0 10px;color:var(--sub);font-size:15px}
 .amz{background:var(--navy);color:#fff}
@@ -40,13 +43,13 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 // 本棚に並べる本（新しい順に上へ足す）。asin は Amazon の商品番号（紙の本は ISBN-10）。
 window.TAG = "hakuchushoten-22";
 window.BOOKS = [
-  { title: "悩まない人の習慣", author: "堀田秀吾", asin: "4799333437", hook: "あなたの朝の悩み、9割ムダ。", added: "2026-12-18" }
+  { title: "悩まない人の習慣", author: "堀田秀吾", asin: "4799333437", hook: "あなたの朝の悩み、9割ムダ。", cover: "covers/4799333437.jpg", added: "2026-12-18" }
 ];
 
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   document.getElementById("list").innerHTML = (window.BOOKS || []).map(b =>
-    `<li><p class="hook">${esc(b.hook)}</p><p class="t">『${esc(b.title)}』${esc(b.author)}</p><a class="btn amz" href="https://www.amazon.co.jp/dp/${esc(b.asin)}?tag=${esc(window.TAG)}">Amazonで見る</a></li>`
+    { const u = `https://www.amazon.co.jp/dp/${esc(b.asin)}?tag=${esc(window.TAG)}`; return `<li><a class="cv" href="${u}"><img src="${esc(b.cover)}" alt="『${esc(b.title)}』の表紙" width="104"></a><div><p class="hook">${esc(b.hook)}</p><p class="t">『${esc(b.title)}』${esc(b.author)}</p><a class="btn amz" href="${u}">Amazonで見る</a></div></li>`; }
   ).join("");
 }
 </script>
