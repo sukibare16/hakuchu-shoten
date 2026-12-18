@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白昼書店の本棚</title>
+<meta name="description" content="白昼書店が1分で要約した本の一覧です。">
+<link rel="icon" href="icon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#16181d;--sub:#5d6270;--navy:#2c3e6b;--yel:#f2c94c;--line:#e6e7eb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+header img{width:96px;height:96px;border-radius:50%;border:2px solid var(--line);flex:none}
+h1{font:700 30px/1.2 "Noto Serif JP",serif;letter-spacing:.08em;margin:0}
+header p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:700;text-decoration:none;font-size:17px}
+.aud{background:var(--yel);color:var(--ink);margin-bottom:28px}
+h2{font-size:16px;color:var(--sub);margin:0 0 10px;font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:16px 0}
+.hook{margin:0 0 2px;font-weight:700;font-size:17px}
+.t{margin:0 0 10px;color:var(--sub);font-size:15px}
+.amz{background:var(--navy);color:#fff}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:13px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.jpg" alt="本を読む白昼書店の男の子"><div><h1>白昼書店</h1><p>動画で1分で要約した本の本棚</p></div></header>
+<a class="btn aud" id="aud" href="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=hakuchushoten-22">Audible 無料体験</a>
+<h2>紹介した本</h2>
+<ul id="list"></ul>
+<footer>Amazonのアソシエイトとして、白昼書店は適格販売により収入を得ています。</footer>
+</main>
+<script>
+// 本棚に並べる本（新しい順に上へ足す）。asin は Amazon の商品番号（紙の本は ISBN-10）。
+window.TAG = "hakuchushoten-22";
+window.BOOKS = [
+  { title: "悩まない人の習慣", author: "堀田秀吾", asin: "4799333437", hook: "あなたの朝の悩み、9割ムダ。", added: "2026-12-18" }
+];
+
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  document.getElementById("list").innerHTML = (window.BOOKS || []).map(b =>
+    `<li><p class="hook">${esc(b.hook)}</p><p class="t">『${esc(b.title)}』${esc(b.author)}</p><a class="btn amz" href="https://www.amazon.co.jp/dp/${esc(b.asin)}?tag=${esc(window.TAG)}">Amazonで見る</a></li>`
+  ).join("");
+}
+</script>
+</body>
+</html>
