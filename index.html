@@ -17,7 +17,12 @@ header img{width:96px;height:96px;border-radius:50%;border:2px solid var(--line)
 h1{font:700 30px/1.2 "Noto Serif JP",serif;letter-spacing:.08em;margin:0}
 header p{margin:4px 0 0;color:var(--sub);font-size:15px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:700;text-decoration:none;font-size:17px}
-.aud{background:var(--yel);color:var(--ink);margin-bottom:28px}
+.ac{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.ac img{width:100%;height:auto;display:block}
+.ac div{padding:14px 16px 16px}
+.ac h2{color:var(--ink);font-size:18px;margin:0 0 6px}
+.ac p{margin:0 0 12px;font-size:15px;color:var(--sub)}
+.aud{background:var(--yel);color:var(--ink)}
 h2{font-size:16px;color:var(--sub);margin:0 0 10px;font-weight:700}
 ul{list-style:none;margin:0;padding:0}
 li{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:14px;align-items:flex-start}
@@ -34,7 +39,10 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 <body>
 <main>
 <header><img src="icon3.jpg" alt="本を読む白昼書店の男の子"><div><h1>白昼書店</h1><p>動画で1分で要約した本の本棚</p></div></header>
-<a class="btn aud" id="aud" href="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=hakuchushoten-22">Audible で本を聴いてみる</a>
+<section class="ac"><a href="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=hakuchushoten-22"><img src="img/audible.jpg" alt="電車でイヤホンをして本の朗読を聴く人" width="600" height="400"></a><div>
+<h2>Audible（オーディブル）で、本を耳で聴く</h2>
+<p>Amazon の、本を朗読で聴けるサービス。通勤や家事をしながら1冊が読めます。プレミアムプランは数十万以上の作品が聴き放題。初めての人は30日間無料で、いつでも退会できます。</p>
+<a class="btn aud" id="aud" href="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=hakuchushoten-22">Audible を30日間無料で試す</a></div></section>
 <h2>紹介した本</h2>
 <ul id="list"></ul>
 <footer>Amazonのアソシエイトとして、白昼書店は適格販売により収入を得ています。</footer>
