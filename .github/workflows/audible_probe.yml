@@ -1,0 +1,13 @@
+name: audible-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
+          for a in B08V1JMW2G B07YTKR5P6 B0F8HF56BJ B0HQ48CF91; do
+            code=$(curl -sL -A "$UA" -H "Accept-Language: ja-JP" -o p.html -w "%{http_code}" "https://www.audible.co.jp/pd/$a")
+            n=$(grep -c "聴き放題対象外タイトルです" p.html || true)
+            echo "$a http=$code bytes=$(wc -c <p.html) out=$n"
+          done
