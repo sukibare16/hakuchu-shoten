@@ -114,7 +114,7 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
   .hero{margin-top:12px}
   .track{padding:0;gap:0;scroll-padding:0}
   .slide{display:grid}
-  .frame{grid-area:1/1;border-radius:0;background:var(--bg);aspect-ratio:auto;height:min(46vw,640px);box-shadow:none;margin-left:28%}
+  .frame{grid-area:1/1;border-radius:0;background:var(--bg);aspect-ratio:16/9;height:auto;max-height:720px;box-shadow:none;margin-left:28%}
   .frame::after{inset:-2px;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,16,22,.7) 14%,rgba(11,16,22,0) 40%),linear-gradient(180deg,rgba(11,16,22,0) 70%,var(--bg) 100%)}
   .frame .copy,.frame .cv{display:none}
   .meta{grid-area:1/1;align-self:center;z-index:3;width:40%;padding:0 0 0 var(--pad)}
@@ -219,15 +219,16 @@ track.innerHTML=H.map((b,i)=>`
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
 const slides=[...track.children], vids=slides.map(s=>s.querySelector("video"));
-// 動く絵は前に1回だけ進み、最後のコマで止まってから次の本へ移る（往復はしない。12/23 代表）
+// 動く絵は4カットを1回流し、終わったらすぐ次の本へ移る（止まった画面を見せない・往復しない。12/23 代表）
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur=-1, timer;
 function next(){go((cur+1)%slides.length);}
 function wait(ms){clearTimeout(timer);if(!RM)timer=setTimeout(next,ms);}
 function setCur(i){if(i===cur)return;cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
   vids.forEach((v,k)=>{if(k===i){v.preload="auto";v.currentTime=0;v.play().catch(()=>{});}else v.pause();});
-  wait(12000);}
-vids.forEach((v,k)=>v.addEventListener("ended",()=>{if(k===cur)wait(2500);}));
+  const n=vids[(i+1)%vids.length]; if(n.preload!=="auto"){n.preload="auto";n.load();}
+  wait(16000);}
+vids.forEach((v,k)=>v.addEventListener("ended",()=>{if(k===cur)wait(200);}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setCur(slides.indexOf(e.target));}),{root:track,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 function go(i){track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft-(innerWidth>=900?0:20),behavior:"smooth"});}
