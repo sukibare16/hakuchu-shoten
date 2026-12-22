@@ -243,7 +243,7 @@ document.querySelectorAll(".shelf").forEach(el=>{
 // 数える（本棚の訪問とボタンの押下。どこから来たかはURLの最後の印 ?ig（Instagram）・?yt（YouTube）・?tt（TikTok）で分ける。Cloudflare の自前の箱 D1 に、日付・種類・本だけ送る。IP や端末の番号は送らない）
 function hit(k,a){if(!/pages\.dev$/.test(location.hostname))return;
   try{let f=0;if(k==="view"){const d=new Date(Date.now()+324e5).toISOString().slice(0,10);if(localStorage.getItem("hs_d")!==d){localStorage.setItem("hs_d",d);f=1;}}
-  const q=location.search.slice(1).split(/[&=]/)[0].replace(/[^a-z0-9_]/gi,"").slice(0,12);
+  const P=new URLSearchParams(location.search),q=(P.get("utm_source")||location.search.slice(1).split(/[&=]/)[0]).replace(/[^a-z0-9_]/gi,"").slice(0,12);
   navigator.sendBeacon("/api/hit",JSON.stringify({k,a,f,s:q,r:k==="view"?document.referrer:"",m:innerWidth<900?1:0}));}catch(e){}}
 hit("view");
 document.addEventListener("click",e=>{const l=e.target.closest('a[href*="amazon.co.jp"]');if(!l)return;
