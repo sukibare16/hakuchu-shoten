@@ -112,7 +112,7 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
   .brand b{font-size:22px}
   .pills{margin-top:0;position:absolute;left:260px;top:16px}
   .hero{margin-top:12px}
-  .track{padding:0;gap:0}
+  .track{padding:0;gap:0;scroll-padding:0}
   .slide{display:grid}
   .frame{grid-area:1/1;border-radius:0;background:var(--bg);aspect-ratio:auto;height:min(46vw,640px);box-shadow:none;margin-left:28%}
   .frame::after{inset:-2px;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,16,22,.7) 14%,rgba(11,16,22,0) 40%),linear-gradient(180deg,rgba(11,16,22,0) 70%,var(--bg) 100%)}
@@ -205,7 +205,7 @@ const track=document.getElementById("track"), dots=document.getElementById("dots
 track.innerHTML=H.map((b,i)=>`
  <article class="slide">
   <a class="frame" href="${amz(b)}" aria-label="『${esc(b.title)}』を Amazon で見る">
-   <video muted playsinline loop preload="${i?'none':'auto'}" poster="v/${b.asin}.jpg"><source src="v/${b.asin}.mp4" type="video/mp4"></video>
+   <video muted playsinline preload="${i?'none':'auto'}" poster="v/${b.asin}.jpg"><source src="v/${b.asin}.mp4" type="video/mp4"></video>
    <div class="copy"><span class="badge">${i?'1分で要約':'新着'}</span><p class="hook">${esc(b.hook)}</p></div>
    <img class="cv" src="${cov(b)}" alt="">
   </a>
@@ -219,14 +219,19 @@ track.innerHTML=H.map((b,i)=>`
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
 const slides=[...track.children], vids=slides.map(s=>s.querySelector("video"));
-let cur=0, timer;
-function setCur(i){cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));vids.forEach((v,k)=>{if(k===i){v.preload="auto";v.play().catch(()=>{});}else v.pause();});}
+// 動く絵は前に1回だけ進み、最後のコマで止まってから次の本へ移る（往復はしない。12/23 代表）
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=-1, timer;
+function next(){go((cur+1)%slides.length);}
+function wait(ms){clearTimeout(timer);if(!RM)timer=setTimeout(next,ms);}
+function setCur(i){if(i===cur)return;cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  vids.forEach((v,k)=>{if(k===i){v.preload="auto";v.currentTime=0;v.play().catch(()=>{});}else v.pause();});
+  wait(12000);}
+vids.forEach((v,k)=>v.addEventListener("ended",()=>{if(k===cur)wait(2500);}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setCur(slides.indexOf(e.target));}),{root:track,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 function go(i){track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft-(innerWidth>=900?0:20),behavior:"smooth"});}
-function auto(){clearInterval(timer);timer=setInterval(()=>go((cur+1)%slides.length),7000);}
-track.addEventListener("pointerdown",auto);track.addEventListener("touchstart",auto,{passive:true});
-setCur(0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)auto();
+setCur(0);
 
 // 段
 document.querySelectorAll(".shelf").forEach(el=>{
