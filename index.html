@@ -214,7 +214,7 @@ track.innerHTML=H.map((b,i)=>`
    <span class="hook2">${esc(b.hook)}</span>
    <img class="cv2" src="${cov(b)}" alt="">
    <p class="ttl">『${esc(b.title)}』<small>${esc(b.author)}</small></p>
-   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a><a class="btn y" href="${AUD}">${icoEar}Audibleで聴く</a></div>
+   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a><a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a></div>
   </div>
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
@@ -240,12 +240,22 @@ document.querySelectorAll(".shelf").forEach(el=>{
   el.innerHTML=list.map(b=>`<button class="post" data-asin="${b.asin}" aria-label="『${esc(b.title)}』">${r==="rank"?`<span class="no" aria-hidden="true">${b.rank}</span>`:""}<span class="pc"><img src="${cov(b)}" alt="『${esc(b.title)}』の表紙" loading="lazy"></span>${b.rank===1&&r!=="rank"?'<span class="tag">人気</span>':''}<p>${esc(b.hook)}</p></button>`).join("");
 });
 
+// 数える（本棚の訪問とボタンの押下。どこから来たかはURLの最後の印 ?ig（Instagram）・?yt（YouTube）・?tt（TikTok）で分ける。Cloudflare の自前の箱 D1 に、日付・種類・本だけ送る。IP や端末の番号は送らない）
+function hit(k,a){if(!/pages\.dev$/.test(location.hostname))return;
+  try{let f=0;if(k==="view"){const d=new Date(Date.now()+324e5).toISOString().slice(0,10);if(localStorage.getItem("hs_d")!==d){localStorage.setItem("hs_d",d);f=1;}}
+  const q=location.search.slice(1).split(/[&=]/)[0].replace(/[^a-z0-9_]/gi,"").slice(0,12);
+  navigator.sendBeacon("/api/hit",JSON.stringify({k,a,f,s:q,r:k==="view"?document.referrer:"",m:innerWidth<900?1:0}));}catch(e){}}
+hit("view");
+document.addEventListener("click",e=>{const l=e.target.closest('a[href*="amazon.co.jp"]');if(!l)return;
+  if(l.href.includes("node=7471076051"))hit(l.closest(".promo")?"audible_promo":"audible",l.dataset.a);
+  else{const m=l.href.match(/\/dp\/([0-9A-Z]{10})/);hit("amazon",m&&m[1]);}},true);
+
 // 本の詳細
 const sheet=document.getElementById("sheet");
 document.addEventListener("click",e=>{
   const p=e.target.closest(".post");
   if(p){const b=BOOKS.find(x=>x.asin===p.dataset.asin);
-    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sheet.classList.add("open");return;}
+    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sheet.classList.add("open");hit("detail",b.asin);return;}
   if(e.target.closest("[data-close]"))sheet.classList.remove("open");
   const g=e.target.closest(".pills button");
   if(g){document.querySelectorAll(".pills button").forEach(x=>x.classList.toggle("on",x===g));
