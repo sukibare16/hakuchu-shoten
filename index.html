@@ -186,15 +186,16 @@ const TAG="hakuchushoten-22";
 const AUD="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag="+TAG;
 // 本を足すとき：新しい順に一番上へ1行。g＝段（money お金 / mind こころと習慣）、rank＝よく見られている順（Instagram の再生。無ければ書かない）。
 // 表紙は covers/<asin>.jpg（幅300）、動く絵は v/<asin>.mp4 と v/<asin>.jpg（scripts/shelf_clip.py で作る）。
+// aud＝Audible の聴き放題で聴ける本の Audible 版 ASIN（聴き放題でなければ ""）。aud のある本にだけ「Audibleで聴く」を出す。書くのは scripts/audible_check.py（shelf_deploy.sh が出すたびに全部調べ直す）。
 const BOOKS=[
- {title:"限りある時間の使い方",author:"オリバー・バークマン",asin:"4761276150",hook:"人生は4000週間、あきらめるとラクになる。",g:"mind",rank:8},
- {title:"改訂版 金持ち父さん 貧乏父さん",author:"ロバート・キヨサキ",asin:"4480864245",hook:"真面目に働くほど、自由は遠のく。",g:"money",rank:7},
- {title:"ゼロ秒思考",author:"赤羽雄二",asin:"447802099X",hook:"悩めば悩むほど、答えは遠くなる。",g:"mind",rank:6},
- {title:"バビロンの大富豪",author:"ジョージ・S・クレイソン",asin:"4901423274",hook:"稼げば稼ぐほど、財布は軽くなる。",g:"money",rank:5},
- {title:"世界の一流は「休日」に何をしているのか",author:"越川慎司",asin:"4295410306",hook:"月曜がつらい人の、NGな休み方。",g:"mind",rank:2},
- {title:"DIE WITH ZERO",author:"ビル・パーキンス",asin:"4478109680",hook:"節約するほど、人生は貧しくなる。",g:"money",rank:1},
- {title:"嫌われる勇気",author:"岸見一郎・古賀史健",asin:"4478025819",hook:"あなたの悩み、全部人間関係。",g:"mind",rank:3},
- {title:"悩まない人の習慣",author:"堀田秀吾",asin:"4799333437",hook:"あなたの朝の悩み、9割ムダ。",g:"mind",rank:4}
+ {title:"限りある時間の使い方",author:"オリバー・バークマン",asin:"4761276150",aud:"",hook:"人生は4000週間、あきらめるとラクになる。",g:"mind",rank:8},
+ {title:"改訂版 金持ち父さん 貧乏父さん",author:"ロバート・キヨサキ",asin:"4480864245",aud:"B0HVHX6WLM",hook:"真面目に働くほど、自由は遠のく。",g:"money",rank:7},
+ {title:"ゼロ秒思考",author:"赤羽雄二",asin:"447802099X",aud:"B0855S79LR",hook:"悩めば悩むほど、答えは遠くなる。",g:"mind",rank:6},
+ {title:"バビロンの大富豪",author:"ジョージ・S・クレイソン",asin:"4901423274",aud:"B010751786",hook:"稼げば稼ぐほど、財布は軽くなる。",g:"money",rank:5},
+ {title:"世界の一流は「休日」に何をしているのか",author:"越川慎司",asin:"4295410306",aud:"B0F8HDYCPF",hook:"月曜がつらい人の、NGな休み方。",g:"mind",rank:2},
+ {title:"DIE WITH ZERO",author:"ビル・パーキンス",asin:"4478109680",aud:"",hook:"節約するほど、人生は貧しくなる。",g:"money",rank:1},
+ {title:"嫌われる勇気",author:"岸見一郎・古賀史健",asin:"4478025819",aud:"",hook:"あなたの悩み、全部人間関係。",g:"mind",rank:3},
+ {title:"悩まない人の習慣",author:"堀田秀吾",asin:"4799333437",aud:"B0HQ4HK2PC",hook:"あなたの朝の悩み、9割ムダ。",g:"mind",rank:4}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const amz=b=>`https://www.amazon.co.jp/dp/${b.asin}?tag=${TAG}`;
@@ -217,7 +218,7 @@ track.innerHTML=H.map((b,i)=>`
    <span class="hook2">${esc(b.hook)}</span>
    <img class="cv2" src="${cov(b)}" alt="">
    <p class="ttl">『${esc(b.title)}』<small>${esc(b.author)}</small></p>
-   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a><a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a></div>
+   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a>${b.aud?`<a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a>`:""}</div>
   </div>
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
@@ -258,7 +259,7 @@ const sheet=document.getElementById("sheet");
 document.addEventListener("click",e=>{
   const p=e.target.closest(".post");
   if(p){const b=BOOKS.find(x=>x.asin===p.dataset.asin);
-    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sheet.classList.add("open");hit("detail",b.asin);return;}
+    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.aud?"":"none";sheet.classList.add("open");hit("detail",b.asin);return;}
   if(e.target.closest("[data-close]"))sheet.classList.remove("open");
   const g=e.target.closest(".pills button");
   if(g){document.querySelectorAll(".pills button").forEach(x=>x.classList.toggle("on",x===g));
