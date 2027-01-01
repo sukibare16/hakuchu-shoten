@@ -188,22 +188,21 @@ const AUD="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=747107605
 // 表紙は covers/<asin>.jpg（幅300）、動く絵は v/<asin>.mp4 と v/<asin>.jpg（scripts/shelf_clip.py で作る）。
 // aud＝Audible の聴き放題で聴ける本の Audible 版 ASIN（聴き放題でなければ ""）。aud のある本にだけ「Audibleで聴く」を出す。書くのは scripts/audible_check.py（shelf_deploy.sh が出すたびに全部調べ直す）。
 const BOOKS=[
- {title:"「お金が貯まる家」にはものが少ない",author:"下村志保美",asin:"4594097243",aud:"",hook:"安い物が増えるほど、お金は出ていく。",g:"money"},
- {title:"サイコロジー・オブ・マネー",author:"モーガン・ハウセル",asin:"4478114137",aud:"",hook:"欲しい物を買うほど、自由な時間は減っていく。",g:"money",rank:14},
- {title:"頭のいい人が話す前に考えていること",author:"安達裕哉",asin:"4478116695",aud:"",hook:"話が下手でも、信頼される人がいる。",g:"mind",rank:17},
- {title:"はじめての目標達成ノート",author:"原田隆史",asin:"479932988X",aud:"",hook:"目標に届かないのは、才能のせいじゃない。",g:"mind",rank:16},
- {title:"なぜ働いていると本が読めなくなるのか",author:"三宅香帆",asin:"4087213129",aud:"B0D6M8QCFY",hook:"本が読めないのは、時間がないからではない。",g:"mind",rank:12},
- {title:"とにかく仕組み化",author:"安藤広大",asin:"4478117748",aud:"",hook:"「あなたがいないと困る」この言葉は麻薬だ。",g:"money",rank:11},
- {title:"スマホ脳",author:"アンデシュ・ハンセン",asin:"4106108828",aud:"",hook:"Appleを作ったスティーブ・ジョブズは、わが子にiPadを触らせなかった。",g:"mind",rank:10},
- {title:"きみのお金は誰のため",author:"田内学",asin:"4492047352",aud:"B0CQPLNVB4",hook:"お金そのものに、価値は1円もない。",g:"money",rank:9},
- {title:"限りある時間の使い方",author:"オリバー・バークマン",asin:"4761276150",aud:"",hook:"人生は4000週間、あきらめるとラクになる。",g:"mind",rank:8},
- {title:"改訂版 金持ち父さん 貧乏父さん",author:"ロバート・キヨサキ",asin:"4480864245",aud:"B0HVHX6WLM",hook:"真面目に働くほど、自由は遠のく。",g:"money",rank:7},
- {title:"ゼロ秒思考",author:"赤羽雄二",asin:"447802099X",aud:"B0855S79LR",hook:"悩めば悩むほど、答えは遠くなる。",g:"mind",rank:6},
- {title:"バビロンの大富豪",author:"ジョージ・S・クレイソン",asin:"4901423274",aud:"B010751786",hook:"稼げば稼ぐほど、財布は軽くなる。",g:"money",rank:5},
+ {title:"「お金が貯まる家」にはものが少ない",author:"下村志保美",asin:"4594097243",aud:"",hook:"安い物が増えるほど、お金は出ていく。",g:"money",rank:15},
+ {title:"頭のいい人が話す前に考えていること",author:"安達裕哉",asin:"4478116695",aud:"",hook:"話が下手でも、信頼される人がいる。",g:"mind",rank:13},
+ {title:"はじめての目標達成ノート",author:"原田隆史",asin:"479932988X",aud:"",hook:"目標に届かないのは、才能のせいじゃない。",g:"mind",rank:14},
+ {title:"なぜ働いていると本が読めなくなるのか",author:"三宅香帆",asin:"4087213129",aud:"B0D6M8QCFY",hook:"本が読めないのは、時間がないからではない。",g:"mind",rank:5},
+ {title:"とにかく仕組み化",author:"安藤広大",asin:"4478117748",aud:"",hook:"「あなたがいないと困る」この言葉は麻薬だ。",g:"money",rank:12},
+ {title:"スマホ脳",author:"アンデシュ・ハンセン",asin:"4106108828",aud:"",hook:"Appleを作ったスティーブ・ジョブズは、わが子にiPadを触らせなかった。",g:"mind",rank:8},
+ {title:"きみのお金は誰のため",author:"田内学",asin:"4492047352",aud:"B0CQPLNVB4",hook:"お金そのものに、価値は1円もない。",g:"money",rank:6},
+ {title:"限りある時間の使い方",author:"オリバー・バークマン",asin:"4761276150",aud:"",hook:"人生は4000週間、あきらめるとラクになる。",g:"mind",rank:4},
+ {title:"改訂版 金持ち父さん 貧乏父さん",author:"ロバート・キヨサキ",asin:"4480864245",aud:"B0HVHX6WLM",hook:"真面目に働くほど、自由は遠のく。",g:"money",rank:3},
+ {title:"ゼロ秒思考",author:"赤羽雄二",asin:"447802099X",aud:"B0855S79LR",hook:"悩めば悩むほど、答えは遠くなる。",g:"mind",rank:11},
+ {title:"バビロンの大富豪",author:"ジョージ・S・クレイソン",asin:"4901423274",aud:"B010751786",hook:"稼げば稼ぐほど、財布は軽くなる。",g:"money",rank:9},
  {title:"世界の一流は「休日」に何をしているのか",author:"越川慎司",asin:"4295410306",aud:"B0F8HDYCPF",hook:"月曜がつらい人の、NGな休み方。",g:"mind",rank:2},
  {title:"DIE WITH ZERO",author:"ビル・パーキンス",asin:"4478109680",aud:"",hook:"節約するほど、人生は貧しくなる。",g:"money",rank:1},
- {title:"嫌われる勇気",author:"岸見一郎・古賀史健",asin:"4478025819",aud:"",hook:"あなたの悩み、全部人間関係。",g:"mind",rank:3},
- {title:"悩まない人の習慣",author:"堀田秀吾",asin:"4799333437",aud:"B0HQ4HK2PC",hook:"あなたの朝の悩み、9割ムダ。",g:"mind",rank:4}
+ {title:"嫌われる勇気",author:"岸見一郎・古賀史健",asin:"4478025819",aud:"",hook:"あなたの悩み、全部人間関係。",g:"mind",rank:7},
+ {title:"悩まない人の習慣",author:"堀田秀吾",asin:"4799333437",aud:"B0HQ4HK2PC",hook:"あなたの朝の悩み、9割ムダ。",g:"mind",rank:10}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const amz=b=>`https://www.amazon.co.jp/dp/${b.asin}?tag=${TAG}`;
@@ -248,7 +247,7 @@ setCur(0);
 
 // 段
 document.querySelectorAll(".shelf").forEach(el=>{
-  const r=el.dataset.row, list=r==="all"?BOOKS:r==="rank"?BOOKS.filter(b=>b.rank).sort((a,b)=>a.rank-b.rank):BOOKS.filter(b=>b.g===r);
+  const r=el.dataset.row, list=r==="all"?BOOKS:r==="rank"?BOOKS.filter(b=>b.rank).sort((a,b)=>a.rank-b.rank).slice(0,10):BOOKS.filter(b=>b.g===r);
   el.innerHTML=list.map(b=>`<button class="post" data-asin="${b.asin}" aria-label="『${esc(b.title)}』">${r==="rank"?`<span class="no" aria-hidden="true">${b.rank}</span>`:""}<span class="pc"><img src="${cov(b)}" alt="『${esc(b.title)}』の表紙" loading="lazy"></span>${b.rank===1&&r!=="rank"?'<span class="tag">人気</span>':''}<p>${esc(b.hook)}</p></button>`).join("");
 });
 
