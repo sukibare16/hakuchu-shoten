@@ -186,9 +186,9 @@ const TAG="hakuchushoten-22";
 const AUD="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag="+TAG;
 // 本を足すとき：新しい順に一番上へ1行。g＝段（money お金 / mind こころと習慣）、rank＝よく見られている順（Instagram の再生。無ければ書かない）。
 // 表紙は covers/<asin>.jpg（幅300）、動く絵は v/<asin>.mp4 と v/<asin>.jpg（scripts/shelf_clip.py で作る）。
-// aud＝Audible の聴き放題で聴ける本の Audible 版 ASIN（聴き放題でなければ ""）。aud のある本にだけ「Audibleで聴く」を出す。書くのは scripts/audible_check.py（shelf_deploy.sh が出すたびに全部調べ直す）。
+// aud＝Audible の聴き放題で聴ける本の Audible 版 ASIN（聴き放題でなければ ""）。aud のある本にだけ「Audibleで聴く」を出す。書くのは scripts/audible_check.py。audOk:1＝代表が「Audible で聴ける」と確かめた本（代表が朗読の音声を渡した本。番号が無くてもボタンを出す）。
 const BOOKS=[
- {title:"「お金が貯まる家」にはものが少ない",author:"下村志保美",asin:"4594097243",aud:"",hook:"安い物が増えるほど、お金は出ていく。",g:"money",rank:15},
+ {title:"「お金が貯まる家」にはものが少ない",author:"下村志保美",asin:"4594097243",aud:"",audOk:1,hook:"安い物が増えるほど、お金は出ていく。",g:"money",rank:15},
  {title:"頭のいい人が話す前に考えていること",author:"安達裕哉",asin:"4478116695",aud:"",hook:"話が下手でも、信頼される人がいる。",g:"mind",rank:13},
  {title:"はじめての目標達成ノート",author:"原田隆史",asin:"479932988X",aud:"",hook:"目標に届かないのは、才能のせいじゃない。",g:"mind",rank:14},
  {title:"なぜ働いていると本が読めなくなるのか",author:"三宅香帆",asin:"4087213129",aud:"B0D6M8QCFY",hook:"本が読めないのは、時間がないからではない。",g:"mind",rank:5},
@@ -225,7 +225,7 @@ track.innerHTML=H.map((b,i)=>`
    <span class="hook2">${esc(b.hook)}</span>
    <img class="cv2" src="${cov(b)}" alt="">
    <p class="ttl">『${esc(b.title)}』<small>${esc(b.author)}</small></p>
-   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a>${b.aud?`<a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a>`:""}</div>
+   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a>${b.aud||b.audOk?`<a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a>`:""}</div>
   </div>
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
@@ -266,7 +266,7 @@ const sheet=document.getElementById("sheet");
 document.addEventListener("click",e=>{
   const p=e.target.closest(".post");
   if(p){const b=BOOKS.find(x=>x.asin===p.dataset.asin);
-    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.aud?"":"none";sheet.classList.add("open");hit("detail",b.asin);return;}
+    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.aud||b.audOk?"":"none";sheet.classList.add("open");hit("detail",b.asin);return;}
   if(e.target.closest("[data-close]"))sheet.classList.remove("open");
   const g=e.target.closest(".pills button");
   if(g){document.querySelectorAll(".pills button").forEach(x=>x.classList.toggle("on",x===g));
